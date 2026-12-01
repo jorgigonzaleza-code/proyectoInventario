@@ -1,18 +1,20 @@
 package io.github.jorgigonzaleza_code.proyectoinventario.model;
 
-public class Resortes extends Material{
+public class Resortes extends Material implements Compatible{
     public static final String TIPO = "Resorte";
     private String tipoResorte;
     private String colorResorte;
     private double resistencia;
     private double largoResorte;
+    private boolean compatibilidad;
 
-    public Resortes(int id, String nombreMaterial, int stock, double valorUnitario, String tipoResorte, String colorResorte, double resistencia, double largoResorte) {
-        super(id, nombreMaterial, stock, valorUnitario);
-        this.tipoResorte = tipoResorte;
-        this.colorResorte = colorResorte;
-        this.resistencia = resistencia;
-        this.largoResorte = largoResorte;
+    public Resortes(String nombreMaterial, int stock, double valorUnitario, String tipoResorte, String colorResorte, double resistencia, double largoResorte, boolean compatibilidad) {
+        super(nombreMaterial, stock, valorUnitario);
+        setTipoResorte(tipoResorte);
+        setColorResorte(colorResorte);
+        setResistencia(resistencia);
+        setLargoResorte(largoResorte);
+        this.compatibilidad = compatibilidad;
     }
 
     public String getTipoResorte() {
@@ -20,6 +22,9 @@ public class Resortes extends Material{
     }
 
     public void setTipoResorte(String tipoResorte) {
+        if (tipoResorte == null || tipoResorte.isBlank()) {
+            throw new IllegalArgumentException("El tipo de resorte no puede estar vacio");
+        }
         this.tipoResorte = tipoResorte;
     }
 
@@ -28,6 +33,9 @@ public class Resortes extends Material{
     }
 
     public void setColorResorte(String colorResorte) {
+        if (colorResorte == null || tipoResorte.isBlank()) {
+            throw new IllegalArgumentException("El color del resorte no puede estar vacio");
+        }
         this.colorResorte = colorResorte;
     }
 
@@ -36,6 +44,9 @@ public class Resortes extends Material{
     }
 
     public void setResistencia(double resistencia) {
+        if (resistencia <= 0) {
+            throw new IllegalArgumentException("La resistencia no puede ser menor a cero");
+        }
         this.resistencia = resistencia;
     }
 
@@ -44,17 +55,29 @@ public class Resortes extends Material{
     }
 
     public void setLargoResorte(double largoResorte) {
+        if (largoResorte <= 0) {
+            throw new IllegalArgumentException("El largo del resorte no puede ser menor a cero");
+        }
         this.largoResorte = largoResorte;
     }
 
-
     @Override
     public String getTipo() {
-        return "";
+        return TIPO;
     }
 
     @Override
     public double calcularValorFinal() {
         return 0;
+    }
+
+    @Override
+    public boolean isCompatibilidad() {
+        return compatibilidad;
+    }
+
+    @Override
+    public void setCompatibilidad(boolean compatibilidad) {
+        this.compatibilidad = compatibilidad;
     }
 }
